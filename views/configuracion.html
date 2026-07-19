@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Configuracion</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion" class="activo">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#por-que">Por que configurar</a></li>
+                <li><a href="#nombre">Configurar nombre</a></li>
+                <li><a href="#correo">Configurar correo</a></li>
+                <li><a href="#verificar">Verificar configuracion</a></li>
+                <li><a href="#niveles">Niveles de configuracion</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="por-que">Por que configurar Git primero</h2>
+
+            <p>
+                Antes de empezar vamos  usar cualquier comando de Git es obligatorio
+                esto para poder configurar nuestras credenciales. Git necesita saber
+                <strong>quien esta haciendo los cambios</strong> para poder
+                registrarlo en cada commit.
+            </p>
+
+            <div class="nota">
+                Si nosotros intentamos hacer un <code>git commit</code> sin haber configurado
+                el nombre y el correo, Git nos mostrara un error y lo cual no permitira
+                continuar. Esta configuracion se hace una sola vez por equipo.
+                <img src="/img/errorcommit.png" alt="Demostracion del error de Git">
+            </div>
+
+            <h2 id="nombre">Configurar nombre de usuario</h2>
+
+            <p>
+                Este nombre aparecera en cada commit que nosotros realicemos.
+                Se recomienda usar nuestro nombre completo o el mismo
+                que usamos en GitHub.
+            </p>
+
+            <div class="codigo">git config --global user.name "Tu Nombre"</div>
+
+            <img src="/img/config-name.png" alt="Configuracion del nombre en Git">
+
+            <div class="tarjeta">
+                <h3>Que hace este comando</h3>
+                <p>
+                    <code>--global</code> indica que esta configuracion aplica
+                    para todos los repositorios en este equipo. Si omitimos
+                    <code>--global</code> la configuracion solo aplica al
+                    repositorio actual.
+                </p>
+                <p>
+                    <code>user.name</code> es la clave de configuracion
+                    que almacena nuestro nombre. El valor va entre comillas.
+                </p>
+            </div>
+
+            <h2 id="correo">Configurar correo electronico</h2>
+
+            <p>
+                El correo debe ser el mismo que usamos en GitHub o en la
+                plataforma donde subimos nuestros repositorios remotos.
+                Esto es importante para que los commits queden vinculados
+                a nuestra cuenta.
+            </p>
+
+            <div class="codigo">git config --global user.email "tucorreo@ejemplo.com"</div>
+
+            <img src="/img/config-email.png" alt="Configuracion del correo en Git">
+
+            <div class="nota">
+                Si el correo que ponemos aqui no coincide con el de GitHub,
+                los commits no apareceran vinculados a nuestro perfil
+                en la plataforma.
+            </div>
+
+            <h2 id="verificar">Verificar la configuracion</h2>
+
+            <p>
+                Para confirmar que los datos quedaron guardados correctamente
+                ejecutamos el siguiente comando:
+            </p>
+
+            <div class="codigo">git config --global --list</div>
+
+            <img src="/img/config-list.png" alt="Lista de configuracion de Git">
+
+            <p>
+                La terminal mostrara algo como esto:
+            </p>
+
+            <div class="codigo">
+                user.name=Mario Cuevas Garcia<br>
+                user.email="mariocuevasgarcia500sukito@gmail.com"
+            </div>
+
+            <h2 id="niveles">Niveles de configuracion</h2>
+
+            <div class="tarjeta">
+                <h3>--system</h3>
+                <p>
+                    Aplica para todos los usuarios del equipo.
+                    Se guarda en el archivo de configuracion del sistema.
+                    <audio controls >
+                    <source src="/audio/audio-system.mp3" type="audio/mpeg">
+                </audio>
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>--global</h3>
+                <p>
+                    Aplica para todos los repositorios del usuario actual.
+                    Es la opcion mas comun y la que usamos en este tutorial.
+                    Se guarda en <code>C:\Users\TuUsuario\.gitconfig</code>
+                </p>
+                <audio controls>
+                <source src="/audio/audio-global.mp3" type="audio/mpeg"></audio>
+            </div>
+
+            <div class="tarjeta">
+                <h3>--local</h3>
+                <p>
+                    Aplica solo al repositorio donde estamos trabajando.
+                    Sobreescribe la configuracion global para ese proyecto especifico.Se guarda en <code>.git/config</code> dentro del repositorio.
+                </p>
+                 <audio controls >
+                    <source src="/audio/audio-local.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="nota">
+                Con las credenciales configuradas ya podemos empezar a trabajar
+                con repositorios. El siguiente paso es aprender los
+                <strong>comandos basicos</strong> de Git.
+                Continua en <a href="/basicos">Basicos</a>.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

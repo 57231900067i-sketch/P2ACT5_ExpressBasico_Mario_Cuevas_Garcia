@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Cambios</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios" class="activo">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#git-diff">git diff</a></li>
+                <li><a href="#git-log">git log</a></li>
+                <li><a href="#git-checkout">git checkout</a></li>
+                <li><a href="#git-restore">git restore</a></li>
+                <li><a href="#git-rm">git rm</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="git-diff">git diff</h2>
+
+            <p>
+                Muestra las diferencias entre el estado actual de los archivos
+                y el ultimo commit. Nos permite ver exactamente
+                <strong>que lineas cambiaron</strong> antes de hacer un commit.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Ver cambios en archivos no agregados al staging</span><br>
+                git diff<br><br>
+                <span class="comentario"># Ver cambios de archivos ya en el staging</span><br>
+                git diff --staged<br><br>
+                <span class="comentario"># Ver diferencias entre dos commits</span><br>
+                git diff abc123 def456
+            </div>
+
+            <img src="/img/git-diff.png" alt="Comando git diff en terminal">
+            <img src="/img/git-diff--staged.png" alt="Comando git diff--staged en terminal">
+            
+
+
+            <div class="tarjeta">
+                <h3>Como leer el resultado</h3>
+                <p>
+                    Aquí Git compara el archivo actual con la última versión guardada. 
+                    Las líneas que comienzan con el signo <strong>+ </strong> representan líneas nuevas que fueron agregadas. 
+                    Si aparecieran líneas con <strong>-</strong> significaría que esas líneas fueron eliminadas. 
+                    Las líneas sin símbolo únicamente sirven como contexto para identificar dónde ocurrió el cambio.
+                    El comando git diff --staged muestra los cambios que ya fueron preparados con git add y que serán incluidos en el siguiente commit.
+                    
+                </p>
+            </div>
+
+            <h2 id="git-log">git log</h2>
+
+            <p>
+                Muestra el historial de commits del repositorio. Cada commit
+                aparece con su identificador unico, autor, fecha y mensaje.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Ver historial completo</span><br>
+                git log<br><br>
+                <span class="comentario"># Ver historial resumido en una linea por commit</span><br>
+                git log --oneline<br><br>
+                <span class="comentario"># Ver historial con grafico de ramas</span><br>
+                git log --oneline --graph --all
+            </div>
+
+            <img src="/img/git-log.png" alt="Comando git log en terminal">
+
+
+            <div class="tarjeta">
+                <p>El comando git log muestra el historial completo de commits del proyecto.</p>
+                <h3>Que muestra cada commit</h3>
+                <p>
+                    <strong>commit:</strong> el identificador SHA del commit,
+                    un codigo unico de 40 caracteres.
+                </p>
+                <p>
+                    <strong>Author:</strong> el nombre y correo de quien hizo el commit,
+                    tomado de la configuracion de credenciales.
+                </p>
+                <p>
+                    <strong>Date:</strong> la fecha y hora exacta del commit.
+                </p>
+                <p>
+                    <strong>Mensaje:</strong> la descripcion que escribimos
+                    al hacer el commit.
+                </p>
+                <p>Con git log --oneline obtenemos un historial mucho más corto, donde aparece únicamente el identificador corto del commit y su mensaje.</p>
+                <p>La opción --graph dibuja un pequeño gráfico que representa el historial y las ramas del proyecto.</p>
+            </div>
+
+            <div class="nota">
+                Para salir del historial cuando es muy largo presiona la
+                tecla <code>q</code> en la terminal.
+            </div>
+
+            <h2 id="git-checkout">git checkout</h2>
+
+            <p>
+                Permite moverse entre commits o ramas. Tambien se puede usar
+                para restaurar un archivo a como estaba en un commit anterior.
+                Es uno de los comandos mas versatiles de Git.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Moverse a una rama existente</span><br>
+                git checkout nombre-rama<br><br>
+                <span class="comentario"># Crear una rama nueva y moverse a ella</span><br>
+                git checkout -b nueva-rama<br><br>
+                <span class="comentario"># Restaurar un archivo al estado del ultimo commit</span><br>
+                git checkout -- archivo.txt<br><br>
+                <span class="comentario"># Ir a un commit especifico (modo detached HEAD)</span><br>
+                git checkout abc123
+            </div>
+
+            <img src="/img/git-checkout.png" alt="Comando git checkout en terminal">
+
+            <div class="tarjeta">
+                <h3>Detached HEAD</h3>
+                <p>
+                    Cuando usamos <code>git checkout</code> con el identificador
+                    de un commit entramos en modo <strong>detached HEAD</strong>.
+                    Esto significa que estamos viendo el proyecto como estaba
+                    en ese momento pero cualquier cambio que hagamos no pertenecera
+                    a ninguna rama. Para volver al estado normal ejecutamos:
+                </p>
+                <div class="codigo">git checkout main</div>
+            </div>
+
+            <h2 id="git-restore">git restore</h2>
+
+            <p>
+                Es el comando moderno para deshacer cambios en archivos.
+                A diferencia de <code>git checkout</code>, su funcion es
+                especifica y mas clara: <strong>restaurar archivos</strong>.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Descartar cambios de un archivo en el working directory</span><br>
+                git restore archivo.txt<br><br>
+                <span class="comentario"># Quitar un archivo del staging area sin perder los cambios</span><br>
+                git restore --staged archivo.txt<br><br>
+                <span class="comentario"># Restaurar un archivo a como estaba en un commit especifico</span><br>
+                git restore --source abc123 archivo.txt
+            </div>
+
+            <img src="/img/git-restore.png" alt="Comando git restore en terminal">
+
+            <div class="tarjeta">
+                <h3>git restore vs git checkout</h3>
+                <p>
+                    <code>git restore</code> fue introducido en Git 2.23
+                    para separar las responsabilidades de <code>git checkout</code>.
+                    Se recomienda usar <code>git restore</code> para restaurar
+                    archivos y <code>git switch</code> para cambiar de rama,
+                    en lugar de usar <code>git checkout</code> para todo.
+                </p>
+            </div>
+
+            <div class="nota">
+                Cuidado con <code>git restore archivo.txt</code> sin
+                <code>--staged</code>. Este comando descarta los cambios
+                del archivo de forma permanente y no se pueden recuperar.
+            </div>
+
+            <h2 id="git-rm">git rm</h2>
+
+            <p>
+                Elimina archivos del repositorio y del Working Directory al mismo
+                tiempo. A diferencia de simplemente borrar el archivo manualmente,
+                <code>git rm</code> registra la eliminacion para el siguiente commit.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Eliminar un archivo del repositorio y del disco</span><br>
+                git rm archivo.txt<br><br>
+                <span class="comentario"># Eliminar un archivo solo del repositorio, mantenerlo en disco</span><br>
+                git rm --cached archivo.txt<br><br>
+                <span class="comentario"># Eliminar una carpeta completa del repositorio</span><br>
+                git rm -r carpeta/
+            </div>
+
+            <img src="/img/git-rm.png" alt="Comando git rm en terminal">
+
+            <div class="tarjeta">
+                <h3>Cuando usar git rm --cached</h3>
+                <p>
+                    Es muy util cuando agregamos accidentalmente un archivo
+                    al repositorio que no debia estar ahi, como un archivo
+                    <code>.env</code> con contrasenas o una carpeta
+                    <code>node_modules</code>. Con <code>--cached</code>
+                    lo quitamos del repositorio pero lo conservamos en nuestro equipo.
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Quitar node_modules del repositorio sin borrarlo</span><br>
+                    git rm -r --cached node_modules
+                </div>
+            </div>
+
+            <div class="nota">
+                Ya sabiendo como manejar los cambios, el siguiente paso es aprender
+                a trabajar con <strong>ramas</strong> para organizar mejor el desarrollo.
+                Continua en <a href="/ramas">Ramas</a>.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

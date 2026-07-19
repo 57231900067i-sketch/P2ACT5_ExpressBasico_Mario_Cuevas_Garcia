@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Basicos</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos" class="activo">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#git-init">git init</a></li>
+                <li><a href="#git-status">git status</a></li>
+                <li><a href="#git-add">git add</a></li>
+                <li><a href="#git-commit">git commit</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="git-init">git init</h2>
+
+            <p>
+                Es el primer comando que ejecutamos cuando queremos comenzar
+                a usar Git en un proyecto. Crea la carpeta oculta <code>.git</code>
+                dentro de nuestro proyecto, que es donde Git guardara todo
+                el historial de cambios.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Inicializar un repositorio en la carpeta actual</span><br>
+                git init
+            </div>
+
+            <img src="/img/git-init.png" alt="Comando git init en terminal">
+
+            <div class="tarjeta">
+                <h3>Que hace exactamente</h3>
+                <p>
+                    Al ejecutar <code>git init</code> Git crea una carpeta oculta
+                    llamada <code>.git</code> en el directorio actual. Esta carpeta
+                    contiene toda la base de datos del repositorio. Si la eliminamos,
+                    perdemos todo el historial.
+                </p>
+                <p>
+                    Solo se ejecuta <strong>una vez</strong> por proyecto,
+                    al inicio. No es necesario repetirlo.
+                </p>
+            </div>
+
+            <div class="nota">
+                Si clonamos un repositorio con <code>git clone</code> no es
+                necesario ejecutar <code>git init</code> ya que el repositorio
+                ya viene inicializado.
+            </div>
+
+            <h2 id="git-status">git status</h2>
+
+            <p>
+                Muestra el estado actual del repositorio. Nos indica que archivos
+                han sido modificados, cuales estan en el Staging Area y cuales
+                no han sido agregados a Git todavia.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Ver el estado actual del repositorio</span><br>
+                git status
+            </div>
+
+            <img src="/img/git-status.png" alt="Comando git status en terminal">
+
+            <div class="tarjeta">
+                <h3>Lo que nos puede mostrar</h3>
+                <p>
+                    <strong>Untracked files:</strong> archivos nuevos que Git
+                    no esta rastreando todavia.
+                </p>
+                <p>
+                    <strong>Changes not staged:</strong> archivos que Git ya
+                    conoce pero que han sido modificados y aun no se agregaron
+                    al Staging Area.
+                </p>
+                <p>
+                    <strong>Changes to be committed:</strong> archivos que ya
+                    estan en el Staging Area listos para el siguiente commit.
+                </p>
+            </div>
+
+            <h2 id="git-add">git add</h2>
+
+            <p>
+                Mueve los archivos del <strong>Working Directory</strong> al
+                <strong>Staging Area</strong>. Es el paso previo obligatorio
+                antes de hacer un commit.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Agregar un archivo especifico</span><br>
+                git add archivo.txt<br><br>
+                <span class="comentario"># Agregar todos los archivos modificados</span><br>
+                git add .<br><br>
+                <span class="comentario"># Agregar todos los archivos con una extension</span><br>
+                git add *.html
+            </div>
+
+            <img src="/img/git-add.png" alt="Comando git add en terminal">
+
+            <div class="tarjeta">
+                <h3>Diferencia entre git add . y git add archivo</h3>
+                <p>
+                    <code>git add .</code> agrega <strong>todos</strong> los
+                    cambios de la carpeta actual al Staging Area de una sola vez.
+                </p>
+                <p>
+                    <code>git add archivo.txt</code> agrega solo ese archivo
+                    especifico. Util cuando queremos hacer commits separados
+                    por cada cambio importante.
+                </p>
+            </div>
+
+            <div class="nota">
+                Despues de <code>git add</code> podemos ejecutar
+                <code>git status</code> para confirmar que los archivos
+                quedaron en el Staging Area antes de hacer el commit.
+            </div>
+
+            <h2 id="git-commit">git commit</h2>
+
+            <p>
+                Guarda los cambios del <strong>Staging Area</strong> en el
+                <strong>Repositorio Local</strong>. Cada commit es una
+                fotografia del proyecto en ese momento con un mensaje
+                que describe lo que se hizo.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Commit con mensaje</span><br>
+                git commit -m "mensaje descriptivo del cambio"<br><br>
+                <span class="comentario"># Agregar y hacer commit en un solo paso (solo archivos ya rastreados)</span><br>
+                git commit -am "mensaje descriptivo"
+            </div>
+
+            <img src="/img/git-commit.png" alt="Comando git commit en terminal">
+
+            <div class="tarjeta">
+                <h3>Como escribir buenos mensajes de commit</h3>
+                <p>
+                    Un buen mensaje de commit describe <strong>que se hizo</strong>
+                    y <strong>por que</strong>, no como. Algunos ejemplos:
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Buenos mensajes</span><br>
+                    git commit -m "Agrega formulario de login"<br>
+                    git commit -m "Corrige error en calculo de total"<br>
+                    git commit -m "Actualiza estilos del nav principal"<br><br>
+                    <span class="comentario"># Malos mensajes</span><br>
+                    git commit -m "cambios"<br>
+                    git commit -m "arregle cosas"<br>
+                    git commit -m "aaa"
+                </div>
+            </div>
+
+            <div class="nota">
+                Recuerda el orden: <code>git add</code> primero,
+                luego <code>git commit</code>. Sin el add el commit
+                no tendra nada que guardar. Y sin haber configurado
+                las credenciales el commit mostrara un error.
+                Revisa <a href="/configuracion">Configuracion</a> si aun no lo has hecho.
+            </div>
+
+            <div class="nota">
+                Ya conociendo los comandos basicos, el siguiente paso es aprender
+                a manejar los <strong>cambios</strong> en nuestros archivos.
+                Continua en <a href="/cambios">Cambios</a>.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

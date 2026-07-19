@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Remoto</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto" class="activo">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#que-es">Que es un remoto</a></li>
+                <li><a href="#git-clone">git clone</a></li>
+                <li><a href="#git-push">git push</a></li>
+                <li><a href="#git-pull">git pull</a></li>
+                <li><a href="#flujo">Flujo completo</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="que-es">Que es un repositorio remoto</h2>
+
+            <p>
+                Un repositorio remoto es una copia del repositorio almacenada
+                en un servidor externo. Nos permite <strong>respaldar el proyecto</strong>
+                en internet y <strong>colaborar con otros desarrolladores</strong>
+                desde cualquier lugar.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Plataformas mas comunes</h3>
+                <p>
+                    <strong>GitHub:</strong> la plataforma mas popular para
+                    alojar repositorios Git. Ofrece repositorios publicos
+                    gratuitos y privados.
+                </p>
+                <p>
+                    <strong>GitLab:</strong> alternativa a GitHub con mas
+                    opciones para equipos y empresas.
+                </p>
+                <p>
+                    <strong>Bitbucket:</strong> plataforma de Atlassian,
+                    muy usada en entornos empresariales.
+                </p>
+            </div>
+
+            <div class="nota">
+                Para conectar nuestro repositorio local con GitHub necesitamos
+                tener una cuenta creada y haber configurado nuestras
+                <a href="/configuracion">credenciales</a> con el mismo correo
+                de la cuenta de GitHub. <strong>https://github.com</strong>
+            </div>
+
+            <h2 id="git-clone">git clone</h2>
+
+            <p>
+                Descarga una copia completa de un repositorio remoto a nuestro
+                equipo. Incluye todo el historial de commits, ramas y archivos.
+                Es el primer paso cuando queremos trabajar en un proyecto
+                que ya existe en un servidor remoto.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Clonar un repositorio de GitHub</span><br>
+                git clone https://github.com/usuario/repositorio.git<br><br>
+                <span class="comentario"># Clonar en una carpeta con nombre especifico</span><br>
+                git clone https://github.com/usuario/repositorio.git mi-proyecto<br><br>
+                <span class="comentario"># Clonar solo una rama especifica</span><br>
+                git clone -b nombre-rama https://github.com/usuario/repositorio.git
+            </div>
+
+            <div class="tarjeta">
+                <h3>Que hace git clone exactamente</h3>
+                <p>
+                    Al clonar un repositorio Git realiza varias acciones automaticamente:
+                </p>
+                <p>
+                    Crea una carpeta con el nombre del repositorio, inicializa
+                    un repositorio Git dentro de ella, descarga todo el contenido
+                    y el historial, y configura el remoto <code>origin</code>
+                    apuntando a la URL original.
+                </p>
+                <p>
+                    Despues de clonar <strong>no es necesario</strong> ejecutar
+                    <code>git init</code> ni <code>git remote add</code>.
+                </p>
+            </div>
+
+            <h2 id="git-push">git push</h2>
+
+            <p>
+                Envia los commits del repositorio local al repositorio remoto.
+                Es el comando que usamos para <strong>subir nuestro trabajo</strong>
+                a GitHub y compartirlo con el equipo.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Enviar la rama actual al remoto</span><br>
+                git push origin main<br><br>
+                <span class="comentario"># Primera vez que subimos una rama nueva</span><br>
+                git push -u origin nombre-rama<br><br>
+                <span class="comentario"># Enviar todas las ramas al remoto</span><br>
+                git push --all origin
+            </div>
+
+            <div class="tarjeta">
+                <h3>El flag -u</h3>
+                <p>
+                    La primera vez que subimos una rama nueva usamos
+                    <code>git push -u origin nombre-rama</code>.
+                    El flag <code>-u</code> establece el seguimiento entre
+                    la rama local y la rama remota. Despues de esto
+                    solo necesitamos escribir <code>git push</code>
+                    sin argumentos adicionales.
+                </p>
+            </div>
+
+            <div class="nota">
+                Si alguien mas hizo cambios en el remoto antes que nosotros,
+                Git nos negara el push. Primero debemos ejecutar
+                <code>git pull</code> para traer esos cambios, resolver
+                posibles conflictos y luego si hacer el push.
+            </div>
+
+            <h2 id="git-pull">git pull</h2>
+
+            <p>
+                Descarga los cambios del repositorio remoto y los integra
+                automaticamente con nuestro repositorio local. Es la combinacion
+                de <code>git fetch</code> y <code>git merge</code> en un solo comando.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Traer y fusionar cambios del remoto</span><br>
+                git pull origin main<br><br>
+                <span class="comentario"># Pull sin fusionar automaticamente</span><br>
+                git fetch origin<br><br>
+                <span class="comentario"># Pull con rebase en lugar de merge</span><br>
+                git pull --rebase origin main
+            </div>
+
+            <div class="tarjeta">
+                <h3>git pull vs git fetch</h3>
+                <p>
+                    <code>git fetch</code> solo descarga los cambios del remoto
+                    pero no los integra con nuestro trabajo local. Nos permite
+                    revisar que cambios llegaron antes de fusionarlos.
+                </p>
+                <p>
+                    <code>git pull</code> descarga y fusiona los cambios
+                    automaticamente. Es mas rapido pero puede generar conflictos
+                    si no revisamos antes que llego del remoto.
+                </p>
+                <p>
+                    En equipos grandes se recomienda usar <code>git fetch</code>
+                    primero para revisar los cambios antes de integrarlos.
+                </p>
+            </div>
+
+            <h2 id="flujo">Flujo completo con remoto</h2>
+
+            <p>
+                En el siguiente video se demuestra de forma practica el flujo
+                completo de trabajo con un repositorio remoto en GitHub:
+            </p>
+
+            <div class="video-player">
+                
+                <div class="video-header">
+                    <div class="video-punto"></div>
+                    <div class="video-titulo">Demostracion — git clone, git push y git pull en accion</div>
+                </div>
+                <video controls>
+                     <source src="/video/git-remoto.mp4" type="video/mp4">
+                </video>
+
+                <video controls>
+                    <source src="/video/remoto-video.mp4" type="video/mp4">
+                </video>
+
+            </div>
+
+            <div class="nota">
+                Has completado el tutorial de Git. Ya conoces los comandos
+                fundamentales para trabajar con repositorios locales y remotos.
+                Regresa al <a href="/">Inicio</a> para repasar cualquier seccion.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

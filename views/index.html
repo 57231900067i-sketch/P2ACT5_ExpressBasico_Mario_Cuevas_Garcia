@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Inicio</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/" class="activo">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <section class="bienvenida">
+        <img src="/img/git-logo.png" alt="Logo de Git" class="logo-portada">
+        <h1>Bienvenido al <span>Tutorial de Git</span></h1>
+        <p class="subtitulo">
+            Aprende <strong>control de versiones</strong> desde cero:
+            estados, comandos, ramas y repositorios remotos,
+            todo explicado <strong>paso a paso</strong>.
+        </p>
+        <a href="#que-es-git" class="btn-comenzar">Comenzar</a>
+        <div class="flecha-abajo">&#8964;</div>
+    </section>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#que-es-git">Que es Git</a></li>
+                <li><a href="#para-que-sirve">Para que sirve</a></li>
+                <li><a href="#descarga">Descarga</a></li>
+                <li><a href="#instalacion">Instalacion</a></li>
+                <li><a href="#verificacion">Verificacion</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="que-es-git">Que es Git</h2>
+
+            <p>
+                <strong>Git</strong> es un sistema de
+                <strong>control de versiones distribuido</strong>, creado por
+                <strong>Linus Torvalds</strong> en 2005 durante el desarrollo
+                del kernel de Linux.
+            </p>
+            <p>
+                Git sirve para llevar un control de los cambios que se hacen en un proyecto.
+                Gracias a esto, es posible guardar el avance del trabajo y, si ocurre un error,
+                regresar a una version anterior sin tener que empezar desde cero.
+            </p>
+
+            <h2 id="para-que-sirve">Para que nos sirve</h2>
+
+            <div class="tarjeta">
+                <p>
+                    Git facilita el trabajo en equipo, ya que cada persona puede realizar sus cambios
+                    de forma organizada y despues unirlos al proyecto. Permite probar nuevas ideas sin
+                    afectar el trabajo principal y mantener una copia de respaldo en plataformas como
+                    <strong>GitHub</strong>. En pocas palabras, Git ayuda a mantener el proyecto
+                    ordenado y seguro con un mejor seguimiento de todo lo que se va realizando.
+                </p>
+            </div>
+
+            <div class="nota">
+                Antes de usar cualquier comando como <code>git commit</code>, asegurate
+                de entender los <a href="/estados">estados de Git</a> y configurar tus
+                <a href="/configuracion">credenciales</a>. Sin eso los commits no funcionaran.
+            </div>
+
+            <h2 id="descarga">Descarga</h2>
+
+            <p>
+                Git se puede instalar en Windows de dos formas. La primera es mediante
+                <strong>winget</strong>, el gestor de paquetes de Windows disponible
+                desde Windows 10 hasta la actual 11. La segunda es descargando el instalador directamente
+                desde el sitio oficial.
+            </p>
+
+            <h2 id="instalacion">Instalacion</h2>
+
+            <div class="tarjeta">
+                <h3>Opcion 1 — winget (recomendada)</h3>
+                <p>Primero verificamos que winget este disponible en nuestra terminal:</p>
+                <div class="codigo">winget --version</div>
+                <p>
+                    Si muestra una version como <code>v1.29.280</code>
+                    procedemos a instalar Git:
+                </p>
+                <div class="codigo">winget install --id Git.Git -e --source winget</div>
+                <p>
+                    Este proceso nos dira si la descarga o instala Git automaticamente.
+                    Como yo ya lo tenia solo se actualiza son los mismos pasos no cambia nada.
+                    Al finalizar mostrara el mensaje <code>Instalado correctamente</code>.
+                </p>
+                <img src="/img/winget-install.png" alt="Instalacion de Git con winget">
+            </div>
+
+            <div class="tarjeta">
+                <h3>Opcion 2 — Instalador oficial</h3>
+                <p>
+                    Si prefieres descargar el instalador manualmente, visita el sitio oficial.
+                    La pagina detecta tu sistema operativo automaticamente:
+                </p>
+                <div class="codigo">https://git-scm.com/downloads</div>
+                <div class="centrado">
+                    <iframe
+                        src="https://git-scm.com/install/windows"
+                        width="100%"
+                        height="420"
+                        class="iframe-git">
+
+                    </iframe>
+                </div>
+                <p>
+                    Durante la instalacion se recomienda dejar todas las opciones
+                    en sus valores predeterminados y avanzar con <strong>Next</strong>
+                    hasta finalizar.
+                </p>
+            </div>
+
+            <h2 id="verificacion">Verificacion</h2>
+
+            <p>
+                Al terminar la instalacion abrimos PowerShell o la terminal y ejecutamos:
+            </p>
+
+            <div class="codigo">git --version</div>
+
+            <img src="/img/git-version.png" alt="Verificacion de Git en terminal">
+
+            <p>
+                Si la instalacion fue exitosa veremos algo como:
+                <code>git version 2.55.0.windows.3</code>
+            </p>
+
+            <div class="nota">
+                Con Git instalado el siguiente paso es configurar nuestras
+                <strong>credenciales</strong> antes de empezar a trabajar.
+                Sin esto los commits no podran registrar quien hizo cada cambio.
+                Continua en <a href="/configuracion">Configuracion</a>.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

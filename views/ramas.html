@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Ramas</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas" class="activo">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#que-son">Que son las ramas</a></li>
+                <li><a href="#git-branch">git branch</a></li>
+                <li><a href="#git-switch">git switch</a></li>
+                <li><a href="#git-merge">git merge</a></li>
+                <li><a href="#conflictos">Conflictos</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="que-son">Que son las ramas</h2>
+
+            <p>
+                Una rama en Git es una <strong>linea independiente de desarrollo</strong>.
+                Nos permite trabajar en una nueva funcionalidad, corregir un error
+                o hacer pruebas sin afectar el codigo principal del proyecto.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Para que sirven</h3>
+                <p>
+                    Imagina que el proyecto es un arbol. La rama principal
+                    <code>main</code> es el tronco. Cada rama nueva que creamos
+                    es una rama del arbol que puede crecer de forma independiente
+                    y despues unirse de nuevo al tronco cuando el trabajo este listo.
+                </p>
+                <p>
+                    Esto nos permite que varios desarrolladores trabajen al mismo
+                    tiempo en diferentes funcionalidades sin interferir entre si.
+                </p>
+            </div>
+
+
+            <h2 id="git-branch">git branch</h2>
+
+            <p>
+                Es el comando para <strong>crear, listar y eliminar ramas</strong>
+                en el repositorio.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Ver todas las ramas del repositorio</span><br>
+                git branch<br><br>
+                <span class="comentario"># Crear una rama nueva</span><br>
+                git branch nombre-rama<br><br>
+                <span class="comentario"># Eliminar una rama (solo si ya fue fusionada)</span><br>
+                git branch -d nombre-rama<br><br>
+                <span class="comentario"># Eliminar una rama forzadamente</span><br>
+                git branch -D nombre-rama<br><br>
+                <span class="comentario"># Ver todas las ramas incluyendo las remotas</span><br>
+                git branch -a
+            </div>
+
+            <img src="/img/git-branch.png" alt="Comando git branch en terminal">
+
+            <div class="tarjeta">
+                <h3>La rama main</h3>
+                <p>
+                    Por defecto Git crea una rama llamada <code>main</code>
+                    o <code>master</code> al inicializar un repositorio.
+                    Esta es la rama principal y es la que generalmente
+                    contiene el codigo estable y listo para produccion.
+                    Ahora he creado una nueva rama llamada desarrollo. 
+                    Todavía sigo ubicado en la rama main, porque git 
+                    branch únicamente crea la rama, pero no cambia hacia ella.
+                </p>
+                <p>
+                    La rama donde nos encontramos actualmente se marca
+                    con un asterisco <code>*</code> al ejecutar
+                    <code>git branch</code>.
+                </p>
+            </div>
+
+            <h2 id="git-switch">git switch</h2>
+
+            <p>
+                Es el comando moderno para <strong>cambiar entre ramas</strong>.
+                Fue introducido en Git 2.23 como alternativa mas clara
+                a <code>git checkout</code> para esta tarea especifica.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Cambiar a una rama existente</span><br>
+                git switch nombre-rama<br><br>
+                <span class="comentario"># Regresar a la rama anterior</span><br>
+                git switch - main o master
+            </div>
+
+            <img src="/img/git-switch.png" alt="Comando git switch en terminal">
+
+            <div class="tarjeta">
+                <h3>Lo que se hizo</h3>
+                <p>
+                Con git switch desarrollo cambio a la nueva rama. 
+                Si vuelvo a ejecutar git branch, el asterisco ahora aparece junto a la rama desarrollo, indicando que es la rama activa.
+                Voy a realizar una modificación únicamente en la rama desarrollo. Esto demuestra que cada rama puede tener cambios independientes
+                Como cualquier otro cambio en Git, primero agregamos el archivo al Staging Area con git add y posteriormente creamos un commit utilizando git commit.
+                Ahora regreso a la rama principal utilizando git switch main.
+                </p>
+            </div>
+
+            
+
+            <h2 id="git-merge">git merge</h2>
+
+            <p>
+                Une los cambios de una rama con otra. Generalmente se usa para
+                integrar el trabajo de una rama de desarrollo a la rama principal
+                cuando la funcionalidad esta lista.
+            </p>
+
+            <div class="codigo">
+                <span class="comentario"># Primero nos movemos a la rama que recibira los cambios</span><br>
+                git switch main<br><br>
+                <span class="comentario"># Luego fusionamos la rama con los cambios</span><br>
+                git merge nombre-rama<br><br>
+            </div>
+
+            <img src="/img/git-merge.png" alt="Comando git merge en terminal">
+
+            <div class="tarjeta">
+                <p>Ahora utilizaré el comando git merge para unir los cambios de la rama desarrollo con la rama main.
+                   Ahora sí podemos observar que la línea agregada aparece también en la rama principal, porque ambas ramas ya fueron fusionadas.
+                   Como el trabajo ya fue integrado correctamente, elimino la rama desarrollo con el comando git branch -d. 
+                   Esto ayuda a mantener organizado el repositorio.
+                </p>
+
+                <h3>Tipos de merge</h3>
+                <p>
+                    <strong>Fast-forward:</strong> ocurre cuando la rama principal
+                    no tiene commits nuevos desde que se creo la rama.
+                    Git simplemente mueve el puntero hacia adelante sin crear
+                    un commit de merge.
+                </p>
+                <p>
+                    <strong>Merge commit:</strong> ocurre cuando ambas ramas
+                    tienen commits nuevos. Git crea un commit especial que
+                    une los dos historiales.
+                </p>
+            </div>
+
+            <h2 id="conflictos">Conflictos de merge</h2>
+
+            <p>
+                Un conflicto ocurre cuando dos ramas modificaron la misma linea
+                del mismo archivo y Git no puede decidir automaticamente
+                cual version conservar.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Como se ve un conflicto</h3>
+                <p>
+                    Git marca el archivo con indicadores especiales para
+                    mostrarnos las dos versiones en conflicto:
+                </p>
+                <div class="codigo">
+                    &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD<br>
+                    Esta es la version de la rama main<br>
+                    =======<br>
+                    Esta es la version de la otra rama<br>
+                    &gt;&gt;&gt;&gt;&gt;&gt;&gt; nombre-rama
+                </div>
+                <p>
+                    ¿Cómo se resuelve?
+                El desarrollador debe abrir el archivo, revisar ambas versiones y decidir cuál conservar o cómo combinarlas. 
+                Después elimina los indicadores (<<<<<<<, ======= y >>>>>>>) y guarda el archivo.
+                Una vez resuelto el conflicto, se ejecutan los siguientes comandos:
+                </p>
+                
+                <div class="codigo">
+                    <span class="comentario"># Marcar el conflicto como resuelto</span><br>
+                    git add archivo.txt<br><br>
+                    <span class="comentario"># Confirmar la resolucion</span><br>
+                    git commit -m "Resuelve conflicto en archivo.txt"
+                </div>
+            </div>
+            <div class="nota">
+                Ya sabiendo trabajar con ramas, el ultimo paso es aprender
+                a conectar nuestro repositorio con un servidor remoto como GitHub.
+                Continua en <a href="/remoto">Remoto</a>.
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>

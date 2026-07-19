@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Git - Estados</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-titulo"><span>Git</span> Tutorial</div>
+        <a href="/">Inicio</a>
+        <a href="/estados" class="activo">Estados</a>
+        <a href="/configuracion">Configuracion</a>
+        <a href="/basicos">Basicos</a>
+        <a href="/cambios">Cambios</a>
+        <a href="/ramas">Ramas</a>
+        <a href="/remoto">Remoto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <aside>
+            <h3>En esta pagina</h3>
+            <ul>
+                <li><a href="#introduccion">Introduccion</a></li>
+                <li><a href="#working">Working Directory</a></li>
+                <li><a href="#staging">Staging Area</a></li>
+                <li><a href="#local">Repositorio Local</a></li>
+                <li><a href="#remoto">Repositorio Remoto</a></li>
+                <li><a href="#practica">Los 3 estados de Git en accion</a></li>
+            </ul>
+        </aside>
+
+        <main>
+
+            <h2 id="introduccion">Los estados de Git</h2>
+
+            <p>
+                Para entender como funciona Git es fundamental conocer los
+                <strong>3 estados locales</strong> por los que pasan nuestros archivos
+                y el <strong>estado remoto</strong> donde se respalda el proyecto.
+                Sin entender esto, los comandos no tendran sentido.
+            </p>
+
+            <div class="nota">
+                Cada archivo en un repositorio de Git puede encontrarse en uno
+                de estos estados en cualquier momento. Conocerlos nos permite
+                saber exactamente que esta pasando con nuestro proyecto.
+            </div>
+
+            <!-- DIAGRAMA VISUAL -->
+            <div class="diagrama">
+                <div class="estado-box">
+                    <div class="estado-numero">1</div>
+                    <div class="estado-nombre">Working Directory</div>
+                    <div class="estado-desc">Archivos modificados localmente</div>
+                </div>
+                <div class="estado-flecha">
+                    <span>git add</span>
+                    &#8594;
+                </div>
+                <div class="estado-box">
+                    <div class="estado-numero">2</div>
+                    <div class="estado-nombre">Staging Area</div>
+                    <div class="estado-desc">Archivos preparados para commit</div>
+                </div>
+                <div class="estado-flecha">
+                    <span>git commit</span>
+                    &#8594;
+                </div>
+                <div class="estado-box">
+                    <div class="estado-numero">3</div>
+                    <div class="estado-nombre">Repositorio Local</div>
+                    <div class="estado-desc">Historial de commits guardado</div>
+                </div>
+                <div class="estado-flecha">
+                    <span>git push</span>
+                    &#8594;
+                </div>
+                <div class="estado-box estado-remoto">
+                    <div class="estado-numero">4</div>
+                    <div class="estado-nombre">Repositorio Remoto</div>
+                    <div class="estado-desc">GitHub, GitLab, Bitbucket</div>
+                </div>
+            </div>
+
+            <h2 id="working">1. Working Directory</h2>
+
+            <p>
+                Es la carpeta de nuestro proyecto en el equipo. Aqui es donde
+                creamos, editamos y eliminamos archivos normalmente.
+                Git detecta estos cambios pero <strong>aun no los registra</strong>.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Que pasa en este estado</h3>
+                <p>
+                    Cuando creamos un archivo nuevo o modificamos uno existente,
+                    ese archivo entra al estado <strong>untracked</strong> o
+                    <strong>modified</strong>. Git sabe que cambio pero no lo
+                    incluira en el siguiente commit hasta que lo indiquemos.
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Ver que archivos han cambiado</span><br>
+                    git status
+                </div>
+            </div>
+
+            <img src="/img/estado-working.png" alt="Working Directory en Git">
+
+            <h2 id="staging">2. Staging Area</h2>
+
+            <p>
+                Tambien llamada <strong>Index</strong>. Es una zona intermedia donde
+                preparamos los archivos que queremos incluir en el siguiente commit.
+                No todos los cambios tienen que ir al mismo commit.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Que pasa en este estado</h3>
+                <p>
+                    Usamos <code>git add</code> para mover archivos del
+                    Working Directory al Staging Area. Una vez aqui, Git
+                    los marca como <strong>staged</strong> y estaran listos
+                    para ser confirmados.
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Agregar un archivo especifico</span><br>
+                    git add archivo.txt<br><br>
+                    <span class="comentario"># Agregar todos los cambios</span><br>
+                    git add .
+                </div>
+            </div>
+
+            <img src="/img/estado-staging.png" alt="Staging Area en Git">
+
+            <h2 id="local">3. Repositorio Local</h2>
+
+            <p>
+                Es la base de datos de Git que se guarda en la carpeta
+                <code>.git</code> dentro de nuestro proyecto. Aqui se almacena
+                el <strong>historial completo</strong> de todos los commits.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Que pasa en este estado</h3>
+                <p>
+                    Usamos <code>git commit</code> para confirmar los cambios
+                    del Staging Area y guardarlos permanentemente en el
+                    historial del repositorio local. Cada commit lleva un
+                    mensaje descriptivo de lo que se hizo.
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Confirmar los cambios con un mensaje</span><br>
+                    git commit -m "mensaje descriptivo"
+                </div>
+            </div>
+
+            <img src="/img/estado-local.png" alt="Repositorio Local en Git">
+
+            <div class="nota">
+                El repositorio local funciona completamente sin internet.
+                Podemos hacer commits, ver el historial y trabajar con ramas
+                sin necesidad de conexion. Esta es una de las grandes ventajas
+                de Git sobre otros sistemas de control de versiones.
+            </div>
+
+            <h2 id="remoto">4. Repositorio Remoto</h2>
+
+            <p>
+                Es una copia del repositorio almacenada en un servidor externo
+                como <strong>GitHub</strong>, GitLab o Bitbucket. Nos permite
+                respaldar el proyecto y colaborar con otras personas.
+            </p>
+
+            <div class="tarjeta">
+                <h3>Que pasa en este estado</h3>
+                <p>
+                    Usamos <code>git push</code> para enviar los commits del
+                    repositorio local al remoto. Y usamos <code>git pull</code>
+                    para traer los cambios del remoto a nuestro repositorio local.
+                </p>
+                <div class="codigo">
+                    <span class="comentario"># Enviar cambios al remoto</span><br>
+                    git push origin main<br><br>
+                    <span class="comentario"># Traer cambios del remoto</span><br>
+                    git pull origin main
+                    <p>Continua en <a href="/remoto">Remoto</a>.</p>
+                </div>
+            </div>
+
+
+            <h2 id="practica">Los 3 estados de Git en accion</h2>
+
+
+            <video controls width="100%">
+            <source src="./video/estados-video.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+            </video>
+
+
+            <div class="nota">
+                Ya conociendo los estados, el siguiente paso es aprender
+                los <strong>comandos basicos</strong> que nos permiten
+                movernos entre ellos.
+                Continua en <a href="/basicos">Basicos</a>.
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        P2ACT5 - Express Basico | Mario Cuevas Garcia | UTCH
+    </footer>
+</body>
+</html>
